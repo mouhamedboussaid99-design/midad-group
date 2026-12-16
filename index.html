@@ -285,7 +285,7 @@
                     </div>
 
                     <!-- مؤشر المتواجدين الآن (مع إمكانية فتح قائمة المتصلين) -->
-                    <button type="button" onclick="toggleOnlineUsersPopover()" title="اضغط لعرض قائمة الأعضاء المتواجدين الآن" class="flex items-center gap-2 bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-700/70 px-3.5 py-1.5 rounded-full order-3 lg:order-2 w-full lg:w-auto justify-center transition cursor-pointer">
+                    <button type="button" onclick="toggleOnlineUsersPopover()" title="اضغط لعرض قائمة الأعضاء المتصلين الآن" class="flex items-center gap-2 bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-700/70 px-3.5 py-1.5 rounded-full order-3 lg:order-2 w-full lg:w-auto justify-center transition cursor-pointer">
                         <span class="relative flex h-2.5 w-2.5 live-indicator">
                             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
                         </span>
@@ -573,32 +573,43 @@
                     </div>
                 </div>
 
-                <!-- المصدر / التوثيق -->
+                <!-- حقل المصدر والتوثيق -->
                 <div>
-                    <label class="block text-xs font-bold opacity-85 mb-1">المصدر / التوثيق (رقم الآية، تخريج الحديث، أو مصدر المادة) *</label>
-                    <input type="text" id="up-source" required placeholder="مثال: سورة الرحمن (1-13) - أو صحيح البخاري رقم..." class="w-full px-3.5 py-2 surface-sub border rounded-xl text-sm focus:outline-none focus:border-amber-400">
+                    <label class="block text-xs font-bold opacity-85 mb-1">المصدر / التوثيق (الشيخ، القارئ، السورة، أو تخريج الحديث) *</label>
+                    <input type="text" id="up-source" required placeholder="مثال: القارئ ياسر الدوسري — سورة الرحمن (1-13) أو صحيح البخاري" class="w-full px-3.5 py-2 surface-sub border rounded-xl text-sm focus:outline-none focus:border-amber-400">
                 </div>
 
-                <!-- رفع ملف صغير/متوسط كـ DataURL أو رابط خارجي مباشر -->
+                <!-- رفع ملف إلى السحابة (Cloudinary) أو رابط خارجي مباشر -->
                 <div id="upload-file-box" class="surface-sub border rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-emerald-400">رفع ملف من الجهاز (حتى 2MB يُزامن للجميع كـ DataURL):</span>
-                        <span class="text-[11px] opacity-70">ويُحفظ في IndexedDB</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-emerald-400">رفع ملف سحابي مباشر عبر Cloudinary (MP4, صور, صوتيات):</span>
+                        <span class="text-[11px] font-mono text-amber-300/90">jtqcstyy • midad_preset</span>
                     </div>
 
                     <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-emerald-700/80 hover:border-amber-400 rounded-xl cursor-pointer transition px-3 text-center">
                         <i class="fa-solid fa-file-arrow-up text-2xl text-amber-400 mb-1"></i>
-                        <span id="upload-file-label" class="text-xs font-bold opacity-85">اختر ملفاً (MP4, WebM, PNG, JPG, WebP, MP3, WAV, TXT)</span>
-                        <input type="file" id="up-file-input" accept="video/mp4,video/webm,video/*,image/png,image/jpeg,image/webp,image/*,audio/mpeg,audio/wav,audio/*,text/plain,.txt" onchange="handleUploadFileChange(event)" class="hidden">
+                        <span id="upload-file-label" class="text-xs font-bold opacity-85">اختر ملفاً (MP4, WebM, PNG, JPG, WebP, MP3, WAV)</span>
+                        <input type="file" id="up-file-input" accept="video/mp4,video/webm,video/*,image/png,image/jpeg,image/webp,image/*,audio/mpeg,audio/wav,audio/*" onchange="handleUploadFileChange(event)" class="hidden">
                     </label>
+
+                    <!-- مؤشر تقدم الرفع السحابي اللحظي -->
+                    <div id="upload-progress-wrap" class="hidden space-y-1.5 pt-1">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span id="upload-progress-text" class="text-amber-300">جاري الرفع إلى Cloudinary...</span>
+                            <span id="upload-progress-percent" class="text-emerald-400 font-mono">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-emerald-800/70">
+                            <div id="upload-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-500 transition-all duration-150" style="width: 0%;"></div>
+                        </div>
+                    </div>
 
                     <div class="relative flex items-center">
                         <div class="flex-grow border-t border-emerald-900/50"></div>
-                        <span class="flex-shrink mx-3 text-[11px] font-bold opacity-60">أو رابط مباشر للفيديوهات والملفات الكبيرة (يُزامن للجميع)</span>
+                        <span class="flex-shrink mx-3 text-[11px] font-bold opacity-60">أو رابط مباشر خارجي (يُزامن للجميع)</span>
                         <div class="flex-grow border-t border-emerald-900/50"></div>
                     </div>
 
-                    <input type="url" id="up-external-url" dir="ltr" placeholder="https://example.com/media-file.mp4" class="w-full px-3.5 py-2 surface-card border rounded-xl text-xs text-left focus:outline-none focus:border-amber-400">
+                    <input type="url" id="up-external-url" dir="ltr" placeholder="https://res.cloudinary.com/jtqcstyy/video/upload/..." class="w-full px-3.5 py-2 surface-card border rounded-xl text-xs text-left focus:outline-none focus:border-amber-400">
                 </div>
 
                 <!-- الوصف والهاشتاغات أو النص الكامل -->
@@ -778,7 +789,11 @@
                         <span class="font-mono font-bold text-emerald-300">/posts • /accounts • /presence</span>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="opacity-75">الحالة الحالية:</span>
+                        <span class="opacity-75">الرفع السحابي للوسائط:</span>
+                        <span class="font-mono font-bold text-amber-300">Cloudinary (jtqcstyy / midad_preset)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="opacity-75">حالة الاتصال:</span>
                         <span class="connection-status-text font-bold text-emerald-400">متصل بـ midad-group</span>
                     </div>
                 </div>
@@ -860,6 +875,13 @@
             appId: "1:840226382699:web:e58040fcbcbd6967dce22e"
         };
 
+        // إعدادات الرفع السحابي عبر Cloudinary
+        const CLOUDINARY_CONFIG = {
+            cloudName: 'jtqcstyy',
+            uploadPreset: 'midad_preset',
+            folder: 'midad-group'
+        };
+
         const STORAGE_KEYS = {
             ACCOUNTS: 'midad_platform_accounts_v2',
             SESSION: 'midad_platform_session_v2',
@@ -872,7 +894,6 @@
         const DB_NAME = 'MidadGroupMediaDB_v2';
         const DB_VERSION = 1;
         const MEDIA_STORE_NAME = 'uploaded_files';
-        const MAX_INLINE_DATAURL_BYTES = 2 * 1024 * 1024; // 2MB للمزامنة المباشرة كـ DataURL في Realtime Database
 
         const tabId = 'tab_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
         const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('midad_platform_channel_v2') : null;
@@ -885,6 +906,7 @@
         let onlineUsersMap = {};
         let activeCategory = 'all';
         let selectedFileForUpload = null;
+        let permissionNoticeShown = false;
 
         const runtimeObjectURLs = new Map();
 
@@ -893,6 +915,7 @@
         let auth = null;
         let rtdb = null;
         let firebaseReady = false;
+        let isAuthorizedMember = false;
         let rtdbListenersAttached = false;
         let presenceIntervalId = null;
 
@@ -1135,6 +1158,23 @@
             });
         }
 
+        function evaluateMemberAuthorization(fbUser) {
+            if (!fbUser) return false;
+            // استبعاد حسابات الضيوف/التسجيل السريع المجهولة من صلاحيات القراءة والكتابة المصرح بها
+            if (fbUser.isAnonymous) return false;
+            const providerId = fbUser.providerData?.[0]?.providerId || '';
+            if (providerId === 'anonymous') return false;
+            return true;
+        }
+
+        function handleFirebasePermissionDenied(contextLabel) {
+            console.warn(`صلاحية مرفوضة في ${contextLabel}: الحساب غير مصرح له أو يدخل كضيف.`);
+            if (!permissionNoticeShown) {
+                permissionNoticeShown = true;
+                showToast('الوصول السحابي مخصص للأعضاء المسجلين المصرح لهم فقط (الدخول السريع/الضيف لا يملك صلاحية القراءة أو الكتابة).', 'info');
+            }
+        }
+
         function initFirebaseModularApp(showToastFeedback = false) {
             try {
                 if (!firebaseApp) {
@@ -1143,14 +1183,18 @@
                     rtdb = getDatabase(firebaseApp);
                 }
                 firebaseReady = true;
-                setConnectionStatusUI('متصل بـ midad-group (مزامنة حية)', true);
 
                 // مراقبة حالة المستخدم في Firebase Auth
                 onAuthStateChanged(auth, (fbUser) => {
-                    if (fbUser) {
+                    isAuthorizedMember = evaluateMemberAuthorization(fbUser);
+
+                    if (fbUser && isAuthorizedMember) {
+                        permissionNoticeShown = false;
+                        setConnectionStatusUI('متصل بـ midad-group (عضو مصرح)', true);
+
                         const existingSession = safeLocalStorageGet(STORAGE_KEYS.SESSION, null);
                         const defaultName = fbUser.displayName ||
-                            (fbUser.isAnonymous ? 'عضو زائر' : (fbUser.email ? fbUser.email.split('@')[0] : 'عضو مِداد'));
+                            (fbUser.email ? fbUser.email.split('@')[0] : 'عضو مِداد');
 
                         if (!existingSession || existingSession.provider === 'firebase' || existingSession.id === fbUser.uid) {
                             const profile = {
@@ -1159,10 +1203,10 @@
                                 handle: existingSession?.handle || ('@' + (fbUser.email ? fbUser.email.split('@')[0] : fbUser.uid.slice(0, 7))),
                                 email: fbUser.email || '',
                                 photoURL: fbUser.photoURL || existingSession?.photoURL || '',
-                                role: existingSession?.role || 'عضو الجروب',
+                                role: existingSession?.role || 'عضو مصرح',
                                 link: existingSession?.link || '',
                                 provider: 'firebase',
-                                isAnonymous: !!fbUser.isAnonymous
+                                isAnonymous: false
                             };
                             currentUser = profile;
                             safeLocalStorageSet(STORAGE_KEYS.SESSION, profile);
@@ -1171,28 +1215,32 @@
 
                         attachRealtimeDatabaseListeners();
                         registerFirebasePresence();
+                    } else if (fbUser && fbUser.isAnonymous) {
+                        // مستخدم دخل كضيف/تسجيل سريع: لا يُسجّل في presence ولا يكتب في قاعدة البيانات المحمية
+                        setConnectionStatusUI('وضع ضيف / غير مصرح للكتابة السحابية', false);
+                        computeLocalPresenceCount();
+                        renderOnlineUsersList();
                     } else {
-                        // تفعيل جلسة قراءة/حضور صامتة عند فتح الصفحة حتى تتحدث البيانات وعداد المتواجدين فوراً
-                        signInAnonymously(auth).catch(() => {
-                            attachRealtimeDatabaseListeners();
-                            registerFirebasePresence();
-                        });
+                        setConnectionStatusUI('بانتظار تسجيل حساب مصرح به', false);
+                        computeLocalPresenceCount();
+                        renderOnlineUsersList();
                     }
                 });
 
                 if (showToastFeedback) {
-                    showToast('تم تحديث الاتصال بمشروع midad-group بنجاح.', 'success');
+                    showToast('تم تحديث حالة الاتصال بمشروع midad-group.', 'success');
                 }
             } catch (err) {
                 console.warn('تعذر الاتصال الفوري بـ Firebase، تم تفعيل الوضع المحلي الاحتياطي:', err);
                 firebaseReady = false;
+                isAuthorizedMember = false;
                 setConnectionStatusUI('midad-group • وضع محلي احتياطي', false);
                 computeLocalPresenceCount();
             }
         }
 
         function attachRealtimeDatabaseListeners() {
-            if (!rtdb || rtdbListenersAttached) return;
+            if (!rtdb || !firebaseReady || !isAuthorizedMember || rtdbListenersAttached) return;
             rtdbListenersAttached = true;
 
             // 1. المزامنة اللحظية للمنشورات عبر مسار `posts`
@@ -1212,14 +1260,18 @@
                     });
                     persistLibraryItems();
                     renderLibrary();
-                } else if (val === null && libraryItems.length === 0) {
+                } else if (val === null) {
                     renderLibrary();
                 }
             }, (err) => {
-                console.warn('خطأ في الاستماع لمسار posts:', err);
+                if (err?.code === 'PERMISSION_DENIED' || String(err).includes('permission_denied')) {
+                    handleFirebasePermissionDenied('posts');
+                } else {
+                    console.warn('خطأ في الاستماع لمسار posts:', err);
+                }
             });
 
-            // 2. المزامنة اللحظية لدليل الحسابات والصفحات عبر مسار `accounts` (نظيف تماماً من أي حسابات وهمية)
+            // 2. المزامنة اللحظية لدليل الحسابات والصفحات عبر مسار `accounts`
             const accountsRef = ref(rtdb, 'accounts');
             onValue(accountsRef, (snapshot) => {
                 const val = snapshot.val();
@@ -1233,10 +1285,14 @@
                     renderDirectory();
                 }
             }, (err) => {
-                console.warn('خطأ في الاستماع لمسار accounts:', err);
+                if (err?.code === 'PERMISSION_DENIED' || String(err).includes('permission_denied')) {
+                    handleFirebasePermissionDenied('accounts');
+                } else {
+                    console.warn('خطأ في الاستماع لمسار accounts:', err);
+                }
             });
 
-            // 3. المزامنة اللحظية لعداد وقائمة المتواجدين الآن عبر مسار `presence`
+            // 3. المزامنة اللحظية لعداد وقائمة المتواجدين الآن عبر مسار `presence` للأعضاء المصرح لهم فقط
             const presenceAllRef = ref(rtdb, 'presence');
             onValue(presenceAllRef, (snapshot) => {
                 const val = snapshot.val();
@@ -1250,37 +1306,42 @@
                     updateOnlineCounterDOM(1);
                     renderOnlineUsersList();
                 }
-            }, () => {
-                computeLocalPresenceCount();
+            }, (err) => {
+                if (err?.code === 'PERMISSION_DENIED' || String(err).includes('permission_denied')) {
+                    computeLocalPresenceCount();
+                    renderOnlineUsersList();
+                }
             });
         }
 
         function registerFirebasePresence() {
-            if (!rtdb || !firebaseReady) return;
+            if (!rtdb || !firebaseReady || !isAuthorizedMember) return;
             try {
                 const myPresenceRef = ref(rtdb, 'presence/' + tabId);
                 const connectedRef = ref(rtdb, '.info/connected');
 
                 onValue(connectedRef, (snap) => {
-                    if (snap.val() === true) {
-                        onDisconnect(myPresenceRef).remove();
+                    if (snap.val() === true && isAuthorizedMember) {
+                        onDisconnect(myPresenceRef).remove().catch(() => {});
                         set(myPresenceRef, {
                             tabId,
                             userId: currentUser ? currentUser.id : tabId,
-                            name: currentUser ? currentUser.name : 'زائر مِداد',
-                            role: currentUser ? currentUser.role : 'متصفح',
+                            name: currentUser ? currentUser.name : 'عضو مِداد',
+                            role: currentUser ? currentUser.role : 'عضو مصرح',
                             photoURL: currentUser ? (currentUser.photoURL || '') : '',
                             updatedAt: serverTimestamp()
+                        }).catch((err) => {
+                            if (err?.code === 'PERMISSION_DENIED') handleFirebasePermissionDenied('presence');
                         });
                     }
                 });
 
                 if (presenceIntervalId) clearInterval(presenceIntervalId);
                 presenceIntervalId = setInterval(() => {
-                    if (rtdb && firebaseReady) {
+                    if (rtdb && firebaseReady && isAuthorizedMember) {
                         update(myPresenceRef, {
-                            name: currentUser ? currentUser.name : 'زائر مِداد',
-                            role: currentUser ? currentUser.role : 'متصفح',
+                            name: currentUser ? currentUser.name : 'عضو مِداد',
+                            role: currentUser ? currentUser.role : 'عضو مصرح',
                             photoURL: currentUser ? (currentUser.photoURL || '') : '',
                             updatedAt: serverTimestamp()
                         }).catch(() => {});
@@ -1292,34 +1353,148 @@
         }
 
         function syncPostToFirebase(item) {
-            if (!rtdb || !firebaseReady || !item || !item.id) return;
+            if (!rtdb || !firebaseReady || !isAuthorizedMember || !item || !item.id) {
+                if (firebaseReady && !isAuthorizedMember) {
+                    handleFirebasePermissionDenied('حفظ المنشور في السحابة');
+                }
+                return;
+            }
             const payload = { ...item };
             if (payload.url && payload.url.startsWith('blob:')) {
                 payload.url = '';
             }
             set(ref(rtdb, 'posts/' + item.id), payload).catch(err => {
-                console.warn('تعذر مزامنة المنشور مع مسار posts:', err);
+                if (err?.code === 'PERMISSION_DENIED' || String(err).includes('permission_denied')) {
+                    handleFirebasePermissionDenied('posts/write');
+                } else {
+                    console.warn('تعذر مزامنة المنشور مع مسار posts:', err);
+                }
             });
         }
 
         function removePostFromFirebase(itemId) {
-            if (!rtdb || !firebaseReady || !itemId) return;
-            remove(ref(rtdb, 'posts/' + itemId)).catch(() => {});
+            if (!rtdb || !firebaseReady || !isAuthorizedMember || !itemId) return;
+            remove(ref(rtdb, 'posts/' + itemId)).catch(err => {
+                if (err?.code === 'PERMISSION_DENIED') handleFirebasePermissionDenied('posts/delete');
+            });
         }
 
         function syncAccountDirectoryToFirebase(entry) {
-            if (!rtdb || !firebaseReady || !entry || !entry.id) return;
+            if (!rtdb || !firebaseReady || !isAuthorizedMember || !entry || !entry.id) {
+                if (firebaseReady && !isAuthorizedMember) {
+                    handleFirebasePermissionDenied('مزامنة دليل الحسابات');
+                }
+                return;
+            }
             set(ref(rtdb, 'accounts/' + entry.id), {
                 ...entry,
                 orderTs: entry.orderTs || Date.now()
             }).catch(err => {
-                console.warn('تعذر مزامنة الحساب مع مسار accounts:', err);
+                if (err?.code === 'PERMISSION_DENIED' || String(err).includes('permission_denied')) {
+                    handleFirebasePermissionDenied('accounts/write');
+                } else {
+                    console.warn('تعذر مزامنة الحساب مع مسار accounts:', err);
+                }
             });
         }
 
         function removeAccountDirectoryFromFirebase(entryId) {
-            if (!rtdb || !firebaseReady || !entryId) return;
-            remove(ref(rtdb, 'accounts/' + entryId)).catch(() => {});
+            if (!rtdb || !firebaseReady || !isAuthorizedMember || !entryId) return;
+            remove(ref(rtdb, 'accounts/' + entryId)).catch(err => {
+                if (err?.code === 'PERMISSION_DENIED') handleFirebasePermissionDenied('accounts/delete');
+            });
+        }
+
+        // =====================================================================
+        // نظام عداد وقائمة المتواجدين المحلي الاحتياطي
+        // =====================================================================
+        function setupLocalPresenceFallback() {
+            writeCurrentTabHeartbeat();
+            computeLocalPresenceCount();
+            setInterval(() => {
+                writeCurrentTabHeartbeat();
+                if (!firebaseReady || !isAuthorizedMember) {
+                    computeLocalPresenceCount();
+                }
+            }, 15000);
+        }
+
+        function writeCurrentTabHeartbeat() {
+            const map = safeLocalStorageGet(STORAGE_KEYS.PRESENCE_HEARTBEATS, {});
+            map[tabId] = {
+                tabId,
+                name: currentUser ? currentUser.name : 'زائر مِداد',
+                role: currentUser ? currentUser.role : 'متصفح',
+                photoURL: currentUser ? (currentUser.photoURL || '') : '',
+                ts: Date.now()
+            };
+            safeLocalStorageSet(STORAGE_KEYS.PRESENCE_HEARTBEATS, map);
+            if (broadcastChannel) {
+                broadcastChannel.postMessage({ type: 'PRESENCE_PING' });
+            }
+        }
+
+        function removeCurrentTabHeartbeat() {
+            const map = safeLocalStorageGet(STORAGE_KEYS.PRESENCE_HEARTBEATS, {});
+            delete map[tabId];
+            safeLocalStorageSet(STORAGE_KEYS.PRESENCE_HEARTBEATS, map);
+        }
+
+        function computeLocalPresenceCount() {
+            const map = safeLocalStorageGet(STORAGE_KEYS.PRESENCE_HEARTBEATS, {});
+            const now = Date.now();
+            const freshMap = {};
+            let activeCount = 0;
+
+            for (const [id, entry] of Object.entries(map)) {
+                const ts = typeof entry === 'number' ? entry : (entry?.ts || 0);
+                if (now - ts < 45000) {
+                    freshMap[id] = typeof entry === 'object' ? entry : { tabId: id, name: 'عضو مِداد', role: 'محلي', ts };
+                    activeCount++;
+                }
+            }
+            safeLocalStorageSet(STORAGE_KEYS.PRESENCE_HEARTBEATS, freshMap);
+            if (!firebaseReady || !isAuthorizedMember) {
+                onlineUsersMap = freshMap;
+                updateOnlineCounterDOM(Math.max(1, activeCount));
+                renderOnlineUsersList();
+            }
+        }
+
+        function updateOnlineCounterDOM(count) {
+            document.querySelectorAll('.online-count-text').forEach(el => {
+                el.textContent = count;
+            });
+        }
+
+        function toggleOnlineUsersPopover() {
+            const drawer = document.getElementById('online-users-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden');
+            renderOnlineUsersList();
+        }
+
+        function renderOnlineUsersList() {
+            const listEl = document.getElementById('online-users-list');
+            if (!listEl) return;
+
+            const entries = Object.values(onlineUsersMap || {});
+            if (entries.length === 0) {
+                listEl.innerHTML = `
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/70 text-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        ${escapeHTML(currentUser ? currentUser.name : 'أنت')}
+                    </span>`;
+                return;
+            }
+
+            listEl.innerHTML = entries.map(u => `
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/70 text-emerald-100">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>${escapeHTML(u.name || 'عضو مِداد')}</span>
+                    <span class="text-[10px] text-amber-300 opacity-85">(${escapeHTML(u.role || 'متصل')})</span>
+                </span>
+            `).join('');
         }
 
         // =====================================================================
@@ -1504,19 +1679,24 @@
             try {
                 const cred = await signInAnonymously(auth);
                 const fbUser = cred.user;
+                isAuthorizedMember = false;
                 const profile = {
                     id: fbUser ? fbUser.uid : ('anon_' + Date.now()),
-                    name: 'عضو ضيف',
+                    name: 'مستخدم ضيف (غير مصرح للكتابة السحابية)',
                     handle: '@guest_' + (fbUser ? fbUser.uid.slice(0, 5) : 'user'),
                     email: '',
                     photoURL: '',
-                    role: 'عضو الجروب',
+                    role: 'دخول سريع / ضيف',
                     link: '',
-                    provider: 'firebase',
+                    provider: 'guest',
                     isAnonymous: true
                 };
-                setActiveSession(profile);
-                showToast('تم الدخول السريع ومزامنة حضورك مع الجروب.', 'success');
+                currentUser = profile;
+                safeLocalStorageSet(STORAGE_KEYS.SESSION, profile);
+                updateUserNavbarDOM();
+                computeLocalPresenceCount();
+                renderOnlineUsersList();
+                showToast('تم الدخول كضيف للتجربة المحلية؛ القراءة والكتابة السحابية مخصصة للأعضاء المصرح لهم فقط.', 'info');
                 showMainApp();
             } catch (err) {
                 console.warn(err);
@@ -1525,18 +1705,20 @@
         }
 
         function quickLocalMemberLogin() {
+            isAuthorizedMember = false;
             const localMember = {
                 id: 'local_member_' + Date.now(),
-                name: 'عضو مِداد',
+                name: 'وضع محلي احتياطي',
                 handle: '@member_local',
                 email: '',
                 photoURL: '',
-                role: 'عضو الجروب',
+                role: 'مستخدم محلي',
                 link: '',
-                provider: 'local'
+                provider: 'local',
+                isAnonymous: true
             };
             setActiveSession(localMember);
-            showToast('تم الدخول بالوضع المحلي الاحتياطي.', 'success');
+            showToast('تم الدخول بالوضع المحلي الاحتياطي.', 'info');
             showMainApp();
         }
 
@@ -1545,7 +1727,12 @@
             safeLocalStorageSet(STORAGE_KEYS.SESSION, currentUser);
             updateUserNavbarDOM();
             writeCurrentTabHeartbeat();
-            registerFirebasePresence();
+            if (isAuthorizedMember) {
+                registerFirebasePresence();
+            } else {
+                computeLocalPresenceCount();
+                renderOnlineUsersList();
+            }
         }
 
         function updateUserNavbarDOM() {
@@ -1627,124 +1814,120 @@
         }
 
         // =====================================================================
-        // 2. عداد وقائمة المتواجدين الآن (Presence)
+        // توليد رابط الصورة المصغرة (Poster) تلقائياً لفيديوهات Cloudinary
         // =====================================================================
-        function toggleOnlineUsersPopover() {
-            const drawer = document.getElementById('online-users-drawer');
-            drawer.classList.toggle('hidden');
-            renderOnlineUsersList();
-        }
-
-        function renderOnlineUsersList() {
-            const container = document.getElementById('online-users-list');
-            if (!container) return;
-
-            const entries = Object.values(onlineUsersMap);
-            if (entries.length === 0) {
-                const selfName = currentUser ? currentUser.name : 'أنت (متصل)';
-                container.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-950/80 text-emerald-100 border border-emerald-700/60 px-3 py-1 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        ${escapeHTML(selfName)}
-                    </span>
-                `;
-                return;
+        function buildCloudinaryVideoPosterUrl(videoUrl, publicId, resourceType) {
+            if (publicId && (resourceType === 'video' || !resourceType)) {
+                const safePublicId = String(publicId).replace(/^\/+/, '');
+                return `https://res.cloudinary.com/${CLOUDINARY_CONFIG.cloudName}/video/upload/so_1,w_640,h_360,c_fill,q_auto,f_jpg/${safePublicId}.jpg`;
             }
-
-            container.innerHTML = entries.map(user => `
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-950/80 text-emerald-100 border border-emerald-700/60 px-3 py-1 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span>${escapeHTML(user.name || 'عضو مِداد')}</span>
-                    <span class="text-[10px] text-amber-300 opacity-85">(${escapeHTML(user.role || 'متصل')})</span>
-                </span>
-            `).join('');
-        }
-
-        function setupLocalPresenceFallback() {
-            writeCurrentTabHeartbeat();
-            computeLocalPresenceCount();
-
-            setInterval(() => {
-                writeCurrentTabHeartbeat();
-                if (!firebaseReady) {
-                    computeLocalPresenceCount();
-                }
-                if (broadcastChannel) {
-                    broadcastChannel.postMessage({ type: 'PRESENCE_PING' });
-                }
-            }, 5000);
-        }
-
-        function writeCurrentTabHeartbeat() {
-            const heartbeats = safeLocalStorageGet(STORAGE_KEYS.PRESENCE_HEARTBEATS, {});
-            heartbeats[tabId] = {
-                lastSeen: Date.now(),
-                userId: currentUser ? currentUser.id : 'guest',
-                name: currentUser ? currentUser.name : 'زائر'
-            };
-            safeLocalStorageSet(STORAGE_KEYS.PRESENCE_HEARTBEATS, heartbeats);
-        }
-
-        function removeCurrentTabHeartbeat() {
-            const heartbeats = safeLocalStorageGet(STORAGE_KEYS.PRESENCE_HEARTBEATS, {});
-            delete heartbeats[tabId];
-            safeLocalStorageSet(STORAGE_KEYS.PRESENCE_HEARTBEATS, heartbeats);
-            if (rtdb && firebaseReady) {
-                try {
-                    remove(ref(rtdb, 'presence/' + tabId));
-                } catch (e) {}
+            if (videoUrl && videoUrl.includes('res.cloudinary.com') && videoUrl.includes('/video/upload/')) {
+                const cleanUrl = videoUrl.split('?')[0];
+                const replaced = cleanUrl.replace('/video/upload/', '/video/upload/so_1,w_640,h_360,c_fill,q_auto,f_jpg/');
+                return replaced.replace(/\.(mp4|mov|webm|m4v|avi)(\?.*)?$/i, '.jpg');
             }
-        }
-
-        function computeLocalPresenceCount() {
-            const now = Date.now();
-            const activeWindowMs = 12000;
-            const heartbeats = safeLocalStorageGet(STORAGE_KEYS.PRESENCE_HEARTBEATS, {});
-            const cleaned = {};
-            let activeCount = 0;
-
-            Object.entries(heartbeats).forEach(([id, entry]) => {
-                if (entry && (now - entry.lastSeen) <= activeWindowMs) {
-                    cleaned[id] = entry;
-                    activeCount++;
-                }
-            });
-
-            safeLocalStorageSet(STORAGE_KEYS.PRESENCE_HEARTBEATS, cleaned);
-            updateOnlineCounterDOM(Math.max(1, activeCount));
-        }
-
-        function updateOnlineCounterDOM(count) {
-            document.querySelectorAll('.online-count-text').forEach(el => {
-                el.textContent = count;
-            });
+            return '';
         }
 
         // =====================================================================
-        // 3. التبديل بين مكتبة المحتوى ودليل الحسابات والصفحات
+        // رفع الملفات سحابياً إلى Cloudinary مع مؤشر تقدم لحظي
+        // =====================================================================
+        function uploadFileToCloudinaryWithProgress(file, onProgress) {
+            return new Promise((resolve, reject) => {
+                const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`;
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+                formData.append('folder', CLOUDINARY_CONFIG.folder);
+
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', endpoint, true);
+
+                xhr.upload.onprogress = (event) => {
+                    if (event.lengthComputable && typeof onProgress === 'function') {
+                        const pct = Math.min(100, Math.round((event.loaded / event.total) * 100));
+                        onProgress(pct);
+                    }
+                };
+
+                xhr.onload = () => {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        try {
+                            const data = JSON.parse(xhr.responseText);
+                            const secureUrl = data.secure_url || data.url || '';
+                            const publicId = data.public_id || '';
+                            const resourceType = data.resource_type || (file.type.startsWith('video/') ? 'video' : 'image');
+                            const posterUrl = resourceType === 'video'
+                                ? buildCloudinaryVideoPosterUrl(secureUrl, publicId, resourceType)
+                                : '';
+
+                            resolve({
+                                secure_url: secureUrl,
+                                public_id: publicId,
+                                resource_type: resourceType,
+                                poster_url: posterUrl
+                            });
+                        } catch (parseErr) {
+                            reject(new Error('تعذر قراءة استجابة Cloudinary'));
+                        }
+                    } else {
+                        let detail = `فشل الرفع إلى Cloudinary (رمز ${xhr.status})`;
+                        try {
+                            const errJson = JSON.parse(xhr.responseText);
+                            if (errJson?.error?.message) detail = errJson.error.message;
+                        } catch (_) {}
+                        reject(new Error(detail));
+                    }
+                };
+
+                xhr.onerror = () => {
+                    reject(new Error('حدث خطأ في الشبكة أثناء الرفع إلى Cloudinary'));
+                };
+
+                xhr.send(formData);
+            });
+        }
+
+        function updateUploadProgressUI(visible, percent = 0, labelText = 'جاري الرفع إلى Cloudinary...') {
+            const wrap = document.getElementById('upload-progress-wrap');
+            const bar = document.getElementById('upload-progress-bar');
+            const pctText = document.getElementById('upload-progress-percent');
+            const lbl = document.getElementById('upload-progress-text');
+            if (!wrap || !bar || !pctText || !lbl) return;
+
+            if (visible) {
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+            bar.style.width = `${percent}%`;
+            pctText.textContent = `${percent}%`;
+            lbl.textContent = labelText;
+        }
+
+        // =====================================================================
+        // التنقل والفلترة وعرض مكتبة المحتوى (posts)
         // =====================================================================
         function switchMainTab(tab) {
-            const libView = document.getElementById('view-library');
-            const dirView = document.getElementById('view-directory');
+            const viewLib = document.getElementById('view-library');
+            const viewDir = document.getElementById('view-directory');
             const tabLib = document.getElementById('tab-library');
             const tabDir = document.getElementById('tab-directory');
 
             if (tab === 'library') {
-                libView.classList.remove('hidden');
-                dirView.classList.add('hidden');
+                viewLib.classList.remove('hidden');
+                viewDir.classList.add('hidden');
                 tabLib.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow transition flex items-center gap-2 whitespace-nowrap cursor-pointer';
                 tabDir.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold opacity-80 hover:opacity-100 transition flex items-center gap-2 whitespace-nowrap cursor-pointer';
             } else {
-                libView.classList.add('hidden');
-                dirView.classList.remove('hidden');
+                viewLib.classList.add('hidden');
+                viewDir.classList.remove('hidden');
                 tabDir.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow transition flex items-center gap-2 whitespace-nowrap cursor-pointer';
                 tabLib.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold opacity-80 hover:opacity-100 transition flex items-center gap-2 whitespace-nowrap cursor-pointer';
+                renderDirectory();
             }
         }
 
-        // =====================================================================
-        // 4. مكتبة المحتوى والتصنيفات (الكل، ريلز، تصاميم، تفريغات، صوتيات، نصوص)
-        // =====================================================================
         function setCategoryFilter(cat) {
             activeCategory = cat;
             document.querySelectorAll('.cat-tab').forEach(btn => {
@@ -1758,64 +1941,11 @@
         }
 
         function resetLibraryFilters() {
-            document.getElementById('search-input').value = '';
-            document.getElementById('topic-filter').value = 'all';
+            const searchEl = document.getElementById('search-input');
+            const topicEl = document.getElementById('topic-filter');
+            if (searchEl) searchEl.value = '';
+            if (topicEl) topicEl.value = 'all';
             setCategoryFilter('all');
-        }
-
-        async function renderLibrary() {
-            const grid = document.getElementById('library-grid');
-            const emptyBox = document.getElementById('library-empty');
-            const emptyTitle = document.getElementById('library-empty-title');
-            const emptyDesc = document.getElementById('library-empty-desc');
-            const btnReset = document.getElementById('btn-reset-filters');
-
-            document.getElementById('count-library').textContent = libraryItems.length;
-
-            const query = document.getElementById('search-input').value.trim().toLowerCase();
-            const topic = document.getElementById('topic-filter').value;
-
-            const filtered = libraryItems.filter(item => {
-                const matchCat = activeCategory === 'all' || item.category === activeCategory;
-                const matchTopic = topic === 'all' || item.topic === topic;
-                const matchQuery = !query ||
-                    (item.title || '').toLowerCase().includes(query) ||
-                    (item.source || '').toLowerCase().includes(query) ||
-                    (item.caption || '').toLowerCase().includes(query) ||
-                    (item.topic || '').toLowerCase().includes(query) ||
-                    (item.authorName || '').toLowerCase().includes(query);
-                return matchCat && matchTopic && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-
-                const hasFilter = query || topic !== 'all' || activeCategory !== 'all';
-                if (libraryItems.length === 0) {
-                    emptyTitle.textContent = 'مكتبة مِداد جاهزة للنشر';
-                    emptyDesc.textContent = 'أضف أول مادة (ريلز، تصاميم، تفريغات، صوتيات، أو نصوص) مع ذكر المصدر والتوثيق ليتم حفظها ومزامنتها لجميع أعضاء الجروب فوراً.';
-                    btnReset.classList.add('hidden');
-                } else if (hasFilter) {
-                    emptyTitle.textContent = 'لا توجد عناصر مطابقة للبحث أو الفلتر';
-                    emptyDesc.textContent = 'جرّب تغيير كلمة البحث أو إعادة ضبط الفلاتر لعرض جميع العناصر.';
-                    btnReset.classList.remove('hidden');
-                }
-                return;
-            }
-
-            emptyBox.classList.add('hidden');
-
-            const cardsHTML = await Promise.all(filtered.map(async (item) => {
-                let previewUrl = item.url || '';
-                if (!previewUrl && item.hasStoredBlob) {
-                    const objUrl = await getObjectURLForItem(item.id);
-                    if (objUrl) previewUrl = objUrl;
-                }
-                return buildLibraryCardHTML(item, previewUrl);
-            }));
-
-            grid.innerHTML = cardsHTML.join('');
         }
 
         async function getObjectURLForItem(itemId) {
@@ -1824,11 +1954,65 @@
             }
             const record = await getFileRecordFromIndexedDB(itemId);
             if (record && record.blob) {
-                const url = URL.createObjectURL(record.blob);
-                runtimeObjectURLs.set(itemId, url);
-                return url;
+                const objUrl = URL.createObjectURL(record.blob);
+                runtimeObjectURLs.set(itemId, objUrl);
+                return objUrl;
             }
             return '';
+        }
+
+        async function renderLibrary() {
+            const grid = document.getElementById('library-grid');
+            const emptyBox = document.getElementById('library-empty');
+            const emptyTitle = document.getElementById('library-empty-title');
+            const emptyDesc = document.getElementById('library-empty-desc');
+            const resetBtn = document.getElementById('btn-reset-filters');
+            const countSpan = document.getElementById('count-library');
+
+            if (countSpan) countSpan.textContent = libraryItems.length;
+
+            const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            const topicFilter = document.getElementById('topic-filter')?.value || 'all';
+
+            const filtered = libraryItems.filter(item => {
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchTopic = topicFilter === 'all' || item.topic === topicFilter;
+                const matchSearch = !query ||
+                    (item.title || '').toLowerCase().includes(query) ||
+                    (item.caption || '').toLowerCase().includes(query) ||
+                    (item.source || '').toLowerCase().includes(query) ||
+                    (item.authorName || '').toLowerCase().includes(query) ||
+                    (item.authorHandle || '').toLowerCase().includes(query);
+                return matchCat && matchTopic && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                const hasActiveFilters = query !== '' || topicFilter !== 'all' || activeCategory !== 'all';
+                if (hasActiveFilters) {
+                    emptyTitle.textContent = 'لا توجد نتائج مطابقة للبحث أو الفلتر';
+                    emptyDesc.textContent = 'جرّب تغيير كلمات البحث أو إعادة ضبط التصنيف والمجال لعرض جميع المواد.';
+                    resetBtn.classList.remove('hidden');
+                } else {
+                    emptyTitle.textContent = 'مكتبة مِداد جاهزة للنشر';
+                    emptyDesc.textContent = 'أضف أول مادة (ريلز، تصاميم، تفريغات، صوتيات، أو نصوص) مع ذكر المصدر والتوثيق ليتم حفظها ومزامنتها لجميع أعضاء الجروب فوراً.';
+                    resetBtn.classList.add('hidden');
+                }
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+
+            const cardsHtml = await Promise.all(filtered.map(async (item) => {
+                let mediaUrl = item.url || '';
+                if (!mediaUrl && item.hasStoredBlob) {
+                    mediaUrl = await getObjectURLForItem(item.id);
+                }
+                return buildLibraryCardHTML(item, mediaUrl);
+            }));
+
+            grid.innerHTML = cardsHtml.join('');
         }
 
         function buildLibraryCardHTML(item, mediaUrl) {
@@ -1841,12 +2025,14 @@
             };
             const meta = catMeta[item.category] || catMeta.texts;
             const isTextOnly = item.category === 'transcripts' || item.category === 'texts';
+            const computedPoster = item.posterUrl || buildCloudinaryVideoPosterUrl(mediaUrl, item.publicId, item.resourceType);
 
             let mediaPreview = '';
-            if (item.category === 'reels' && mediaUrl) {
+            if ((item.category === 'reels' || item.resourceType === 'video') && mediaUrl) {
+                const posterAttr = computedPoster ? ` poster="${escapeHTML(computedPoster)}"` : '';
                 mediaPreview = `
                     <div class="bg-black h-56 relative overflow-hidden">
-                        <video src="${escapeHTML(mediaUrl)}" controls preload="metadata" class="w-full h-full object-cover"></video>
+                        <video src="${escapeHTML(mediaUrl)}"${posterAttr} controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
                     </div>`;
             } else if (item.category === 'designs' && mediaUrl) {
                 mediaPreview = `
@@ -2060,7 +2246,8 @@
             modal.classList.remove('flex');
             document.getElementById('upload-form').reset();
             selectedFileForUpload = null;
-            document.getElementById('upload-file-label').textContent = 'اختر ملفاً (MP4, WebM, PNG, JPG, WebP, MP3, WAV, TXT)';
+            updateUploadProgressUI(false, 0, 'جاري الرفع إلى Cloudinary...');
+            document.getElementById('upload-file-label').textContent = 'اختر ملفاً (MP4, WebM, PNG, JPG, WebP, MP3, WAV)';
             toggleUploadFileBox();
         }
 
@@ -2082,11 +2269,8 @@
             if (!file) return;
             selectedFileForUpload = file;
             const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-            const syncNote = file.size <= MAX_INLINE_DATAURL_BYTES
-                ? 'سيُزامن للجميع مباشرة'
-                : 'سيُحفظ محلياً (للمشاركة مع الجميع أضف رابطاً مباشراً)';
             document.getElementById('upload-file-label').innerHTML = `
-                <span class="text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i>${escapeHTML(file.name)} (${sizeMB} MB) — ${syncNote}</span>
+                <span class="text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i>${escapeHTML(file.name)} (${sizeMB} MB) — جاهز للرفع إلى Cloudinary</span>
             `;
         }
 
@@ -2108,27 +2292,50 @@
                 let fileName = '';
                 let mimeType = '';
                 let url = '';
+                let publicId = '';
+                let resourceType = '';
+                let posterUrl = '';
 
                 if (category !== 'transcripts' && category !== 'texts') {
                     if (selectedFileForUpload) {
-                        await saveFileToIndexedDB(itemId, selectedFileForUpload);
-                        hasStoredBlob = true;
                         fileName = selectedFileForUpload.name;
                         mimeType = selectedFileForUpload.type || 'application/octet-stream';
 
-                        if (selectedFileForUpload.size <= MAX_INLINE_DATAURL_BYTES) {
-                            // تحويل الملف الصغير/المتوسط إلى DataURL لمزامنته مع جميع الأعضاء في Firebase
-                            url = await blobToDataURL(selectedFileForUpload);
-                        } else if (externalUrl) {
-                            url = externalUrl;
-                        } else {
-                            const objUrl = URL.createObjectURL(selectedFileForUpload);
-                            runtimeObjectURLs.set(itemId, objUrl);
-                            url = objUrl;
+                        // حفظ نسخة محلية في IndexedDB
+                        await saveFileToIndexedDB(itemId, selectedFileForUpload);
+                        hasStoredBlob = true;
+
+                        // رفع سحابي مباشر إلى Cloudinary ليظهر الفيديو بصورته المصغرة ويعمل عند الجميع
+                        try {
+                            updateUploadProgressUI(true, 5, 'جاري الرفع السحابي إلى Cloudinary...');
+                            const cloudResult = await uploadFileToCloudinaryWithProgress(selectedFileForUpload, (pct) => {
+                                updateUploadProgressUI(true, pct, `جاري الرفع إلى Cloudinary (${pct}%)...`);
+                            });
+                            url = cloudResult.secure_url;
+                            publicId = cloudResult.public_id;
+                            resourceType = cloudResult.resource_type;
+                            posterUrl = cloudResult.poster_url;
+                            updateUploadProgressUI(true, 100, 'اكتمل الرفع السحابي بنجاح');
+                        } catch (cloudErr) {
+                            console.warn('فشل الرفع إلى Cloudinary:', cloudErr);
+                            updateUploadProgressUI(false, 0);
+                            if (externalUrl) {
+                                url = externalUrl;
+                                resourceType = category === 'reels' ? 'video' : (category === 'designs' ? 'image' : 'raw');
+                                posterUrl = buildCloudinaryVideoPosterUrl(url, '', resourceType);
+                                showToast('تعذر الرفع المباشر لـ Cloudinary، وتم اعتماد الرابط الخارجي.', 'info');
+                            } else {
+                                const objUrl = URL.createObjectURL(selectedFileForUpload);
+                                runtimeObjectURLs.set(itemId, objUrl);
+                                url = objUrl;
+                                showToast(`تعذر الرفع السحابي (${cloudErr.message}). تم حفظ الملف محلياً على جهازك فقط.`, 'error');
+                            }
                         }
                     } else if (externalUrl) {
                         url = externalUrl;
                         fileName = externalUrl.split('/').pop().split('?')[0] || `midad_${category}`;
+                        resourceType = category === 'reels' ? 'video' : (category === 'designs' ? 'image' : 'raw');
+                        posterUrl = buildCloudinaryVideoPosterUrl(url, '', resourceType);
                     } else {
                         showToast('يرجى اختيار ملف من جهازك أو إدخال رابط خارجي مباشر.', 'error');
                         return;
@@ -2137,6 +2344,7 @@
                     const slug = title.replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_') || 'midad_note';
                     fileName = `${slug}.txt`;
                     mimeType = 'text/plain;charset=utf-8';
+                    resourceType = 'raw';
                 }
 
                 const newItem = {
@@ -2147,6 +2355,9 @@
                     source,
                     caption,
                     url,
+                    publicId,
+                    resourceType,
+                    posterUrl,
                     hasStoredBlob,
                     fileName,
                     mimeType,
