@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة جروب الحسابات الدينية — مِداد (midad-group)</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -134,8 +136,9 @@
 
             <!-- شعار المنصة -->
             <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-gradient-to-tr from-emerald-900 to-emerald-700 rounded-2xl mx-auto flex items-center justify-center shadow-lg border border-amber-400/70 mb-3">
-                    <i class="fa-solid fa-kaaba text-2xl text-amber-300"></i>
+                <div class="w-20 h-20 bg-gradient-to-tr from-emerald-900 to-emerald-700 rounded-2xl mx-auto flex items-center justify-center shadow-lg border border-amber-400/70 mb-3 overflow-hidden">
+                    <img src="icon.png" alt="شعار مِداد" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" class="w-full h-full object-cover">
+                    <i style="display:none;" class="fa-solid fa-kaaba text-2xl text-amber-300"></i>
                 </div>
                 <h1 class="text-2xl font-black">مِداد — جروب الحسابات الدينية</h1>
                 <p class="text-xs sm:text-sm opacity-80 mt-1">مزامنة فورية عبر Firebase Realtime Database وحفظ دائم</p>
@@ -268,8 +271,9 @@
 
                     <!-- الشعار وحالة الاتصال -->
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-tr from-emerald-900 to-emerald-700 rounded-xl flex items-center justify-center border border-amber-400/70 shrink-0">
-                            <i class="fa-solid fa-kaaba text-lg sm:text-xl text-amber-300"></i>
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-tr from-emerald-900 to-emerald-700 rounded-xl flex items-center justify-center border border-amber-400/70 shrink-0 overflow-hidden">
+                            <img src="icon.png" alt="شعار مِداد" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" class="w-full h-full object-cover">
+                            <i style="display:none;" class="fa-solid fa-kaaba text-lg sm:text-xl text-amber-300"></i>
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
@@ -278,6 +282,9 @@
                                 </h1>
                                 <span onclick="openFirebaseModal()" title="تفاصيل الاتصال بمشروع midad-group" class="connection-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-900/90 text-emerald-200 border border-emerald-700/70 cursor-pointer hover:border-amber-400 transition">
                                     <span class="connection-status-text">midad-group</span>
+                                </span>
+                                <span id="app-build-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    v2.4-fast
                                 </span>
                             </div>
                             <p class="text-[11px] opacity-70 hidden sm:block">مزامنة حية (posts / accounts / presence) + حفظ محلي IndexedDB &amp; JSON</p>
@@ -594,12 +601,12 @@
 
                     <!-- مؤشر تقدم الرفع السحابي اللحظي -->
                     <div id="upload-progress-wrap" class="hidden space-y-1.5 pt-1">
-                        <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span id="upload-progress-text" class="text-amber-300">جاري الرفع إلى Cloudinary...</span>
-                            <span id="upload-progress-percent" class="text-emerald-400 font-mono">0%</span>
+                        <div class="flex items-center justify-between text-[11px] font-bold gap-2">
+                            <span id="upload-progress-text" class="text-amber-300 truncate">جاري الرفع إلى Cloudinary...</span>
+                            <span id="upload-progress-percent" class="text-emerald-400 font-mono shrink-0">0%</span>
                         </div>
                         <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-emerald-800/70">
-                            <div id="upload-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-500 transition-all duration-150" style="width: 0%;"></div>
+                            <div id="upload-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-500 transition-all duration-100" style="width: 0%;"></div>
                         </div>
                     </div>
 
@@ -799,6 +806,10 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-emerald-900/40">
+                    <button type="button" onclick="forceHardRefreshPage()" class="px-4 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>تحديث الصفحة بالكامل</span>
+                    </button>
                     <button type="button" onclick="reconnectFirebaseNow()" class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-rotate"></i>
                         <span>تحديث الاتصال السحابي</span>
@@ -882,6 +893,8 @@
             folder: 'midad-group'
         };
 
+        const APP_BUILD_TAG = 'v2.4-fast-' + firebaseConfig.projectId;
+
         const STORAGE_KEYS = {
             ACCOUNTS: 'midad_platform_accounts_v2',
             SESSION: 'midad_platform_session_v2',
@@ -924,6 +937,7 @@
         // =====================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             applySavedTheme();
+            console.info('تم تحميل منصة مِداد بالإصدار:', APP_BUILD_TAG);
 
             try {
                 dbInstance = await openMediaIndexedDB();
@@ -1160,7 +1174,6 @@
 
         function evaluateMemberAuthorization(fbUser) {
             if (!fbUser) return false;
-            // استبعاد حسابات الضيوف/التسجيل السريع المجهولة من صلاحيات القراءة والكتابة المصرح بها
             if (fbUser.isAnonymous) return false;
             const providerId = fbUser.providerData?.[0]?.providerId || '';
             if (providerId === 'anonymous') return false;
@@ -1184,7 +1197,6 @@
                 }
                 firebaseReady = true;
 
-                // مراقبة حالة المستخدم في Firebase Auth
                 onAuthStateChanged(auth, (fbUser) => {
                     isAuthorizedMember = evaluateMemberAuthorization(fbUser);
 
@@ -1216,7 +1228,6 @@
                         attachRealtimeDatabaseListeners();
                         registerFirebasePresence();
                     } else if (fbUser && fbUser.isAnonymous) {
-                        // مستخدم دخل كضيف/تسجيل سريع: لا يُسجّل في presence ولا يكتب في قاعدة البيانات المحمية
                         setConnectionStatusUI('وضع ضيف / غير مصرح للكتابة السحابية', false);
                         computeLocalPresenceCount();
                         renderOnlineUsersList();
@@ -1243,7 +1254,6 @@
             if (!rtdb || !firebaseReady || !isAuthorizedMember || rtdbListenersAttached) return;
             rtdbListenersAttached = true;
 
-            // 1. المزامنة اللحظية للمنشورات عبر مسار `posts`
             const postsRef = ref(rtdb, 'posts');
             onValue(postsRef, (snapshot) => {
                 const val = snapshot.val();
@@ -1271,7 +1281,6 @@
                 }
             });
 
-            // 2. المزامنة اللحظية لدليل الحسابات والصفحات عبر مسار `accounts`
             const accountsRef = ref(rtdb, 'accounts');
             onValue(accountsRef, (snapshot) => {
                 const val = snapshot.val();
@@ -1292,7 +1301,6 @@
                 }
             });
 
-            // 3. المزامنة اللحظية لعداد وقائمة المتواجدين الآن عبر مسار `presence` للأعضاء المصرح لهم فقط
             const presenceAllRef = ref(rtdb, 'presence');
             onValue(presenceAllRef, (snapshot) => {
                 const val = snapshot.val();
@@ -1814,23 +1822,70 @@
         }
 
         // =====================================================================
-        // توليد رابط الصورة المصغرة (Poster) تلقائياً لفيديوهات Cloudinary
+        // توليد رابط الصورة المصغرة (Poster) وتحسين البث السريع لـ Cloudinary
         // =====================================================================
         function buildCloudinaryVideoPosterUrl(videoUrl, publicId, resourceType) {
             if (publicId && (resourceType === 'video' || !resourceType)) {
                 const safePublicId = String(publicId).replace(/^\/+/, '');
-                return `https://res.cloudinary.com/${CLOUDINARY_CONFIG.cloudName}/video/upload/so_1,w_640,h_360,c_fill,q_auto,f_jpg/${safePublicId}.jpg`;
+                return `https://res.cloudinary.com/${CLOUDINARY_CONFIG.cloudName}/video/upload/so_1,w_640,h_360,c_fill,q_auto:eco,f_jpg/${safePublicId}.jpg`;
             }
             if (videoUrl && videoUrl.includes('res.cloudinary.com') && videoUrl.includes('/video/upload/')) {
                 const cleanUrl = videoUrl.split('?')[0];
-                const replaced = cleanUrl.replace('/video/upload/', '/video/upload/so_1,w_640,h_360,c_fill,q_auto,f_jpg/');
+                const replaced = cleanUrl.replace('/video/upload/', '/video/upload/so_1,w_640,h_360,c_fill,q_auto:eco,f_jpg/');
                 return replaced.replace(/\.(mp4|mov|webm|m4v|avi)(\?.*)?$/i, '.jpg');
             }
             return '';
         }
 
+        function optimizeCloudinaryDeliveryUrl(mediaUrl, resourceType) {
+            if (!mediaUrl || !mediaUrl.includes('res.cloudinary.com')) return mediaUrl;
+            if ((resourceType === 'video' || mediaUrl.includes('/video/upload/')) && !mediaUrl.includes('q_auto')) {
+                return mediaUrl.replace('/video/upload/', '/video/upload/q_auto:good,f_auto/');
+            }
+            return mediaUrl;
+        }
+
+        function toggleInlineVideoPlayback(itemId, mediaUrl) {
+            const videoEl = document.getElementById(`vid-player-${itemId}`);
+            if (!videoEl) {
+                if (mediaUrl) {
+                    window.open(mediaUrl, '_blank', 'noopener,noreferrer');
+                }
+                return;
+            }
+
+            if (!videoEl.src && mediaUrl) {
+                videoEl.src = mediaUrl;
+            }
+
+            if (!videoEl.src) {
+                showToast('هذا المنشور لا يحتوي على رابط فيديو سحابي بعد؛ أعد رفعه عبر Cloudinary ليظهر عند الجميع.', 'error');
+                return;
+            }
+
+            if (videoEl.paused) {
+                videoEl.play().catch((err) => {
+                    console.warn('تعذر التشغيل المباشر داخل البطاقة:', err);
+                    window.open(videoEl.src, '_blank', 'noopener,noreferrer');
+                });
+            } else {
+                videoEl.pause();
+            }
+        }
+
+        function handleVideoPlayerError(itemId, fallbackUrl) {
+            const noticeEl = document.getElementById(`vid-fallback-${itemId}`);
+            if (noticeEl) {
+                noticeEl.classList.remove('hidden');
+                noticeEl.classList.add('flex');
+            }
+            if (fallbackUrl && fallbackUrl.startsWith('http')) {
+                console.warn(`تعذر تشغيل الفيديو مباشرة لعنصر ${itemId}، الرابط السحابي متاح:`, fallbackUrl);
+            }
+        }
+
         // =====================================================================
-        // رفع الملفات سحابياً إلى Cloudinary مع مؤشر تقدم لحظي
+        // رفع الملفات سحابياً إلى Cloudinary مع مؤشر تقدم وسرعة لحظية
         // =====================================================================
         function uploadFileToCloudinaryWithProgress(file, onProgress) {
             return new Promise((resolve, reject) => {
@@ -1842,11 +1897,17 @@
 
                 const xhr = new XMLHttpRequest();
                 xhr.open('POST', endpoint, true);
+                const startedAt = performance.now();
 
                 xhr.upload.onprogress = (event) => {
                     if (event.lengthComputable && typeof onProgress === 'function') {
                         const pct = Math.min(100, Math.round((event.loaded / event.total) * 100));
-                        onProgress(pct);
+                        const elapsedSec = Math.max(0.2, (performance.now() - startedAt) / 1000);
+                        const bytesPerSec = event.loaded / elapsedSec;
+                        const speedMBs = (bytesPerSec / (1024 * 1024)).toFixed(2);
+                        const remainingBytes = Math.max(0, event.total - event.loaded);
+                        const etaSec = bytesPerSec > 0 ? Math.ceil(remainingBytes / bytesPerSec) : 0;
+                        onProgress({ pct, speedMBs, etaSec });
                     }
                 };
 
@@ -1854,15 +1915,16 @@
                     if (xhr.status >= 200 && xhr.status < 300) {
                         try {
                             const data = JSON.parse(xhr.responseText);
-                            const secureUrl = data.secure_url || data.url || '';
+                            const rawUrl = data.secure_url || data.url || '';
                             const publicId = data.public_id || '';
                             const resourceType = data.resource_type || (file.type.startsWith('video/') ? 'video' : 'image');
+                            const deliveryUrl = optimizeCloudinaryDeliveryUrl(rawUrl, resourceType);
                             const posterUrl = resourceType === 'video'
-                                ? buildCloudinaryVideoPosterUrl(secureUrl, publicId, resourceType)
+                                ? buildCloudinaryVideoPosterUrl(rawUrl, publicId, resourceType)
                                 : '';
 
                             resolve({
-                                secure_url: secureUrl,
+                                secure_url: deliveryUrl,
                                 public_id: publicId,
                                 resource_type: resourceType,
                                 poster_url: posterUrl
@@ -2031,8 +2093,23 @@
             if ((item.category === 'reels' || item.resourceType === 'video') && mediaUrl) {
                 const posterAttr = computedPoster ? ` poster="${escapeHTML(computedPoster)}"` : '';
                 mediaPreview = `
-                    <div class="bg-black h-56 relative overflow-hidden">
-                        <video src="${escapeHTML(mediaUrl)}"${posterAttr} controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                    <div class="bg-black h-56 relative overflow-hidden group">
+                        <video id="vid-player-${item.id}" src="${escapeHTML(mediaUrl)}"${posterAttr} controls playsinline preload="metadata" onerror="handleVideoPlayerError('${item.id}', '${escapeHTML(mediaUrl)}')" class="w-full h-full object-cover"></video>
+                        <div id="vid-fallback-${item.id}" class="hidden absolute inset-0 bg-black/85 flex-col items-center justify-center p-4 text-center gap-2.5">
+                            <i class="fa-solid fa-film text-2xl text-amber-400"></i>
+                            <p class="text-xs font-bold text-white">تعذر التشغيل المضمّن، يمكنك فتح الفيديو مباشرة</p>
+                            <a href="${escapeHTML(mediaUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-play"></i>
+                                <span>تشغيل في نافذة جديدة</span>
+                            </a>
+                        </div>
+                    </div>`;
+            } else if ((item.category === 'reels' || item.resourceType === 'video') && !mediaUrl) {
+                mediaPreview = `
+                    <div class="bg-gradient-to-br from-[#131d19] to-[#0a110e] h-56 p-5 flex flex-col items-center justify-center text-center border-b border-emerald-900/60 gap-2">
+                        <i class="fa-solid fa-video-slash text-2xl text-amber-400"></i>
+                        <p class="text-xs font-extrabold text-amber-200">${escapeHTML(item.fileName || 'ملف فيديو')}</p>
+                        <p class="text-[11px] opacity-75 max-w-xs">لم يتم العثور على رابط فيديو سحابي لهذا المنشور. أعد رفعه ليُرفع إلى Cloudinary ويعمل عند الجميع.</p>
                     </div>`;
             } else if (item.category === 'designs' && mediaUrl) {
                 mediaPreview = `
@@ -2120,12 +2197,18 @@
                         </div>
                     </div>
 
-                    <div class="px-4 pb-4 pt-1 grid grid-cols-2 gap-2.5">
-                        <button onclick="downloadItemRealFile('${item.id}')" class="py-2.5 px-3 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <div class="px-4 pb-4 pt-1 grid grid-cols-3 gap-2">
+                        ${(item.category === 'reels' || item.resourceType === 'video') ? `
+                            <button onclick="toggleInlineVideoPlayback('${item.id}', '${escapeHTML(mediaUrl)}')" class="py-2.5 px-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-play"></i>
+                                <span>تشغيل</span>
+                            </button>
+                        ` : ''}
+                        <button onclick="downloadItemRealFile('${item.id}')" class="py-2.5 px-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-1 cursor-pointer">
                             <i class="fa-solid fa-download"></i>
-                            <span>تحميل / فتح</span>
+                            <span>تحميل</span>
                         </button>
-                        <button onclick="copyCaptionById('${item.id}')" class="py-2.5 px-3 surface-sub hover:border-amber-400 text-amber-400 border font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <button onclick="copyCaptionById('${item.id}')" class="${(item.category === 'reels' || item.resourceType === 'video') ? '' : 'col-span-1'} py-2.5 px-2.5 surface-sub hover:border-amber-400 text-amber-400 border font-bold text-xs rounded-xl transition flex items-center justify-center gap-1 cursor-pointer">
                             <i class="fa-regular fa-copy"></i>
                             <span>نسخ النص</span>
                         </button>
@@ -2138,7 +2221,6 @@
             const item = libraryItems.find(i => i.id === itemId);
             if (!item) return;
 
-            // 1. إذا كان الملف محفوظاً محلياً في IndexedDB
             if (item.hasStoredBlob) {
                 const record = await getFileRecordFromIndexedDB(item.id);
                 if (record && record.blob) {
@@ -2151,7 +2233,6 @@
                 }
             }
 
-            // 2. إذا كان العنصر نصياً أو تفريغاً
             if ((item.category === 'transcripts' || item.category === 'texts') || (!item.url && item.caption)) {
                 const fileContent = `${item.title}\nالمصدر / التوثيق: ${item.source}\nالناشر: ${item.authorName} (${item.authorHandle})\n========================================\n\n${item.caption}`;
                 const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
@@ -2163,7 +2244,6 @@
                 return;
             }
 
-            // 3. إذا كان الملف مرفوعاً كـ DataURL متزامن عبر Firebase
             if (item.url && item.url.startsWith('data:')) {
                 triggerFileDownload(item.url, item.fileName || 'midad-file');
                 incrementDownloadCounter(item);
@@ -2171,7 +2251,6 @@
                 return;
             }
 
-            // 4. إذا كان رابطاً خارجياً مباشراً
             if (item.url) {
                 try {
                     const resp = await fetch(item.url);
@@ -2232,7 +2311,7 @@
         }
 
         // =====================================================================
-        // نافذة النشر (DataURL للملفات الصغيرة/المتوسطة + رابط مباشر + IndexedDB)
+        // نافذة النشر: تنفيذ متوازي سريع (IndexedDB + Cloudinary) وتحديث فوري
         // =====================================================================
         function openUploadModal() {
             const modal = document.getElementById('upload-modal');
@@ -2270,7 +2349,7 @@
             selectedFileForUpload = file;
             const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
             document.getElementById('upload-file-label').innerHTML = `
-                <span class="text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i>${escapeHTML(file.name)} (${sizeMB} MB) — جاهز للرفع إلى Cloudinary</span>
+                <span class="text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i>${escapeHTML(file.name)} (${sizeMB} MB) — جاهز للرفع السريع إلى Cloudinary</span>
             `;
         }
 
@@ -2301,35 +2380,44 @@
                         fileName = selectedFileForUpload.name;
                         mimeType = selectedFileForUpload.type || 'application/octet-stream';
 
-                        // حفظ نسخة محلية في IndexedDB
-                        await saveFileToIndexedDB(itemId, selectedFileForUpload);
-                        hasStoredBlob = true;
+                        // تشغيل الحفظ المحلي في IndexedDB والرفع السحابي إلى Cloudinary بالتوازي لتوفير الوقت
+                        updateUploadProgressUI(true, 3, 'جاري الرفع السحابي إلى Cloudinary...');
+                        const localSavePromise = saveFileToIndexedDB(itemId, selectedFileForUpload)
+                            .then(() => { hasStoredBlob = true; })
+                            .catch(() => { hasStoredBlob = false; });
 
-                        // رفع سحابي مباشر إلى Cloudinary ليظهر الفيديو بصورته المصغرة ويعمل عند الجميع
-                        try {
-                            updateUploadProgressUI(true, 5, 'جاري الرفع السحابي إلى Cloudinary...');
-                            const cloudResult = await uploadFileToCloudinaryWithProgress(selectedFileForUpload, (pct) => {
-                                updateUploadProgressUI(true, pct, `جاري الرفع إلى Cloudinary (${pct}%)...`);
+                        const cloudUploadPromise = uploadFileToCloudinaryWithProgress(selectedFileForUpload, ({ pct, speedMBs, etaSec }) => {
+                            const etaLabel = etaSec > 0 ? ` • متبقي ~${etaSec}ث` : '';
+                            updateUploadProgressUI(true, pct, `الرفع إلى Cloudinary (${speedMBs} MB/s${etaLabel})...`);
+                        });
+
+                        const [cloudResult] = await Promise.all([cloudUploadPromise, localSavePromise])
+                            .catch(async (cloudErr) => {
+                                await localSavePromise;
+                                throw cloudErr;
+                            }).then(res => res).catch(async (cloudErr) => {
+                                console.warn('فشل الرفع إلى Cloudinary:', cloudErr);
+                                updateUploadProgressUI(false, 0);
+                                if (externalUrl) {
+                                    url = externalUrl;
+                                    resourceType = category === 'reels' ? 'video' : (category === 'designs' ? 'image' : 'raw');
+                                    posterUrl = buildCloudinaryVideoPosterUrl(url, '', resourceType);
+                                    showToast('تعذر الرفع المباشر لـ Cloudinary، وتم اعتماد الرابط الخارجي.', 'info');
+                                } else {
+                                    const objUrl = URL.createObjectURL(selectedFileForUpload);
+                                    runtimeObjectURLs.set(itemId, objUrl);
+                                    url = objUrl;
+                                    showToast(`تعذر الرفع السحابي (${cloudErr.message}). تم حفظ الملف محلياً على جهازك فقط.`, 'error');
+                                }
+                                return [null];
                             });
+
+                        if (cloudResult) {
                             url = cloudResult.secure_url;
                             publicId = cloudResult.public_id;
                             resourceType = cloudResult.resource_type;
                             posterUrl = cloudResult.poster_url;
                             updateUploadProgressUI(true, 100, 'اكتمل الرفع السحابي بنجاح');
-                        } catch (cloudErr) {
-                            console.warn('فشل الرفع إلى Cloudinary:', cloudErr);
-                            updateUploadProgressUI(false, 0);
-                            if (externalUrl) {
-                                url = externalUrl;
-                                resourceType = category === 'reels' ? 'video' : (category === 'designs' ? 'image' : 'raw');
-                                posterUrl = buildCloudinaryVideoPosterUrl(url, '', resourceType);
-                                showToast('تعذر الرفع المباشر لـ Cloudinary، وتم اعتماد الرابط الخارجي.', 'info');
-                            } else {
-                                const objUrl = URL.createObjectURL(selectedFileForUpload);
-                                runtimeObjectURLs.set(itemId, objUrl);
-                                url = objUrl;
-                                showToast(`تعذر الرفع السحابي (${cloudErr.message}). تم حفظ الملف محلياً على جهازك فقط.`, 'error');
-                            }
                         }
                     } else if (externalUrl) {
                         url = externalUrl;
@@ -2372,6 +2460,7 @@
                 persistLibraryItems();
                 syncPostToFirebase(newItem);
                 resetLibraryFilters();
+                await renderLibrary();
                 closeUploadModal();
                 showToast('تم حفظ المادة ونشرها ومزامنتها في مِداد بنجاح.', 'success');
             } finally {
@@ -2661,6 +2750,19 @@
             closeFirebaseModal();
         }
 
+        function forceHardRefreshPage() {
+            try {
+                if ('caches' in window) {
+                    caches.keys().then(keys => {
+                        keys.forEach(key => caches.delete(key));
+                    }).catch(() => {});
+                }
+            } catch (_) {}
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', Date.now().toString());
+            window.location.replace(url.toString());
+        }
+
         // =====================================================================
         // 8. معاينة الصور المكبّرة والإشعارات والنسخ الآمن
         // =====================================================================
@@ -2764,6 +2866,8 @@
             toggleUploadFileBox,
             handleUploadFileChange,
             handleUploadSubmit,
+            toggleInlineVideoPlayback,
+            handleVideoPlayerError,
             downloadItemRealFile,
             copyCaptionById,
             deleteLibraryItem,
@@ -2779,6 +2883,7 @@
             openFirebaseModal,
             closeFirebaseModal,
             reconnectFirebaseNow,
+            forceHardRefreshPage,
             openLightbox,
             closeLightbox,
             copyTextToClipboard
